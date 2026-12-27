@@ -1,0 +1,47 @@
+{
+ "id": "./",
+ "name": "石黑一雄互動學習單",
+ "short_name": "石黑一雄",
+ "description": "跟著石黑一雄讀《克拉拉與太陽》、學英文。",
+ "lang": "zh-Hant",
+ "start_url": "%E7%9F%B3%E9%BB%91%E4%B8%80%E9%9B%84%E4%BA%92%E5%8B%95%E5%AD%B8%E7%BF%92%E5%96%AE-%E5%85%8B%E6%8B%89%E6%8B%89%E8%88%87%E5%A4%AA%E9%99%BD%E4%B8%AD%E6%96%87%E4%BC%B4%E8%AE%80.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbe3b4",
+ "theme_color": "#cfdce1",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "克拉拉與太陽",
+   "url": "%E7%9F%B3%E9%BB%91%E4%B8%80%E9%9B%84%E4%BA%92%E5%8B%95%E5%AD%B8%E7%BF%92%E5%96%AE-%E5%85%8B%E6%8B%89%E6%8B%89%E8%88%87%E5%A4%AA%E9%99%BD%E4%B8%AD%E6%96%87%E4%BC%B4%E8%AE%80.html#book"
+  },
+  {
+   "name": "Podcast",
+   "url": "%E7%9F%B3%E9%BB%91%E4%B8%80%E9%9B%84%E4%BA%92%E5%8B%95%E5%AD%B8%E7%BF%92%E5%96%AE-%E5%85%8B%E6%8B%89%E6%8B%89%E8%88%87%E5%A4%AA%E9%99%BD%E4%B8%AD%E6%96%87%E4%BC%B4%E8%AE%80.html#podcast"
+  },
+  {
+   "name": "跟讀錄音",
+   "url": "%E7%9F%B3%E9%BB%91%E4%B8%80%E9%9B%84%E4%BA%92%E5%8B%95%E5%AD%B8%E7%BF%92%E5%96%AE-%E5%85%8B%E6%8B%89%E6%8B%89%E8%88%87%E5%A4%AA%E9%99%BD%E4%B8%AD%E6%96%87%E4%BC%B4%E8%AE%80.html#shadow"
+  }
+ ]
+}
