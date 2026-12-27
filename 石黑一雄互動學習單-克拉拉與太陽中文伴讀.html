@@ -391,6 +391,12 @@ button.podb:hover .alt span:first-child{text-decoration:underline;text-underline
 @media(max-width:420px){.app{grid-template-columns:56px minmax(0,1fr);gap:14px}.app img{width:56px;height:56px;border-radius:14px}}
 @media print{.hero,.podb,#appsec{display:none}}
 .hero img{grid-column:1/-1;left:auto;width:40%}@media(min-width:720px){.hero img{width:42%}.hero{grid-template-columns:minmax(0,1fr) 42%}}
+/* 入口圖齊高；手機橫放時讓出畫面 */
+.podb{display:flex;flex-direction:column;justify-content:flex-start}.podb .alt{margin-top:auto}
+.doors .podb img{flex:1 1 auto;min-height:0;object-fit:cover;object-position:0 50%}
+@media(max-height:480px) and (max-width:1039px){.top{position:static}.hero{min-height:190px}.hero figcaption{padding:18px 24px}.hero .en{font-size:1.2rem}.scene{height:230px}.barn.klara{height:230px}.voice{height:190px}}
+.doors .podb img{flex:none}
+@media(min-width:720px){.doors .barn.klara{height:auto;min-height:180px}}
 </style>
 </head>
 <body>
