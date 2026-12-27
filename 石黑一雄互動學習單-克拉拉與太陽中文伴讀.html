@@ -407,6 +407,9 @@ button.podb:hover .alt span:first-child{text-decoration:underline;text-underline
 @media(min-width:720px){.songs:has(>:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.songs>.song{width:100%}}
 .song .st b[lang^=zh]{font-family:var(--zh);font-size:1.15rem;line-height:1.45}
 .k-dosto .tome{background:linear-gradient(90deg,#16202e 0 9%,#26364c 9% 10.5%,#304560 10.5%)}
+
+.k-tsmc .tome{background:linear-gradient(90deg,#1d3a2c 0 9%,#2e5a45 9% 10.5%,#376b52 10.5%)}
+@media(min-width:720px){.songs>.song:nth-child(3){grid-column:1/-1;max-width:none}.songs>.song:nth-child(3) .cover{aspect-ratio:auto;padding:20px 26px;gap:30px}.songs>.song:nth-child(3) .tome{width:104px;margin:0}.songs>.song:nth-child(3) .cover .pl{left:78px}.songs>.song:nth-child(3) .st b{font-size:1.3rem}.songs>.song:nth-child(3) .frame{max-width:720px}}
 </style>
 </head>
 <body>
@@ -735,7 +738,8 @@ var SONGS={jwh:{id:'22THbJc39ss',t:'John Wesley Harding',by:'Bob Dylan',cap:'石
  ruby:{id:'U7juCMUNvCk',t:'Ruby\'s Arms',by:'Tom Waits',cap:'石黑一雄聽了這首歌，決定讓《長日將盡》的管家也有一刻心碎。'},
  love:{id:'fdWto-AUM3Q',t:'Make You Feel My Love',by:'Bob Dylan',cap:'讀到最後，回到石黑一雄十三歲時遇見的那個聲音。'},
  jane:{id:'OsD5zOqvo9Q',film:1,t:'Jane Eyre in 35 Minutes',by:'Charlotte Brontë',cap:'石黑一雄說，他學寫小說的方法，很大一部分來自《簡愛》和《維萊特》。這支英文短片用 35 分鐘說完《簡愛》，含結局。'},
- dosto:{id:'2_swezDO5O4',film:1,zh:1,t:'生死經歷：俄文豪杜斯妥也夫斯基',by:'郝廣才，中視新聞',cap:'石黑一雄以前總說最愛的作家是杜斯妥也夫斯基，後來發現大概是勃朗特。這支中文短片約 5 分鐘，說杜斯妥也夫斯基在行刑前一刻獲得改判的故事。'}};
+ dosto:{id:'2_swezDO5O4',film:1,zh:1,t:'生死經歷：俄文豪杜斯妥也夫斯基',by:'郝廣才，中視新聞',cap:'石黑一雄以前總說最愛的作家是杜斯妥也夫斯基，後來發現大概是勃朗特。這支中文短片約 5 分鐘，說杜斯妥也夫斯基在行刑前一刻獲得改判的故事。'},
+ tsmc:{id:'EYxFNzJJScQ',film:1,zh:1,t:'從寫實出發：杜斯妥也夫斯基中短篇小說談起',by:'2025 台積講堂第一講',cap:'想再深入，可以聽這場中文講座，全長約 1 小時 45 分鐘。從杜斯妥也夫斯基的中短篇小說，談他如何寫人的放逐與救贖。'}};
 function song(k){var o=SONGS[k],f=location.protocol==='file:',u='https://www.youtube.com/watch?v='+o.id,
  go=o.film?'看':'聽',im='<span class="'+(o.film?'tome':'disc')+'" aria-hidden="true"></span><span class="st"><b lang="'+(o.zh?'zh-Hant':'en')+'">'+esc(o.t)+'</b><span lang="'+(o.zh?'zh-Hant':'en')+'">'+o.by+'</span><small>'+(f?'到 YouTube '+go:'在這裡播放')+'</small></span><span class="pl">'+ic('play',1)+'</span>';
  return '<figure class="song'+(o.film?' film2 k-'+k:'')+'">'+(f?'<a class="cover" target="_blank" rel="noopener" href="'+u+'" aria-label="到 YouTube '+go+'：'+esc(o.t)+'">'+im+'</a>':'<button type="button" class="cover" data-act="song" data-v="'+k+'" aria-label="播放：'+esc(o.t)+'">'+im+'</button>')+'<figcaption>'+o.cap+' <a target="_blank" rel="noopener" href="'+u+'">到 YouTube '+go+'</a></figcaption></figure>'}
@@ -748,7 +752,7 @@ R.quotes=function(){var l=filt(D.quotes.filter(function(o){return !S.theme||o.th
 function markFocus(p){var h=esc(p.en);p.focus.forEach(function(f){var t=esc(f[2]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp('(^|[^\\w>])('+t+')(?![^<]*</mark>)','i'),'$1<mark>$2</mark>')});return h}
 function term(t){var P=function(l){return l.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')};
  return '<aside class="term"><p class="lab">名詞解釋</p><h4>'+esc(t.h)+' <span lang="en">'+esc(t.en)+'</span></h4>'+P(t.b)+'<h4>'+esc(t.h2)+'</h4>'+P(t.b2)+'<p class="tv">'+t.v.map(esc).join('<br>')+'</p></aside>'}
-var PSONG={p28:'jwh',p12:'ruby',p36:'ruby',p46:'jane dosto'};
+var PSONG={p28:'jwh',p12:'ruby',p36:'ruby',p46:'jane dosto tsmc'};
 function cPass(o,open){return '<details class="c" id="it-'+o.id+'"'+(open?' open':'')+'><summary><h3>'+esc(o.title)+(learned.has(o.id)?'<span class="ok" aria-label="已學會">'+ic('check')+'</span>':'')+'</h3><span class="chev">'+ic('down')+'</span>'+(o.sub?'<p class="psub" lang="en">'+esc(o.sub)+'</p>':'')+'<p>'+esc(o.guide)+'</p></summary><div class="in">'+fig(D.art[o.id],'art')+'<p>'+say(o.id,o.en,'en pt','en',markFocus(o))+'</p><div class="foc">'+o.focus.map(function(f){return '<span><b>'+esc(f[0])+'</b> <span class="dim">'+esc(f[1])+'</span></span>'}).join('')+'</div><div class="zh">'+say(o.id+'-zh',o.zh,'','zh-Hant')+'</div>'+(o.term?term(o.term):'')+(PSONG[o.id]?'<div class="songs">'+PSONG[o.id].split(' ').map(song).join('')+'</div>':'')+src(o)+'<div class="acts">'+bSay(o.id,'朗讀英文',1)+bSay(o.id+'-zh','朗讀中文')+bShadow(o.id)+bDone(o.id)+'</div></div></details>'}
 R.passages=function(){var l=filt(D.passages.filter(function(o){return !S.video||o.video===S.video})),first=true;
  return hero('passages')+head('精讀',l.length+' 段','點開一段來讀。先看標題與導讀猜內容，讀完英文再對照中文；畫底線的是重點語彙。',bAll(l.map(function(o){return o.id}),'連續朗讀')+bZh())+'<div class="filters">'+selVideo(D.passages)+seg()+'</div>'+(D.videos.map(function(v){var g=l.filter(function(o){return o.video===v.id});if(!g.length)return '';return '<section><h3 class="vh">'+esc(v.title)+'<span>'+esc(v.subtitle)+'</span></h3><div class="list">'+g.map(function(o){var h=cPass(o,first);first=false;return h}).join('')+'</div></section>'}).join('')||EMPTY)};
