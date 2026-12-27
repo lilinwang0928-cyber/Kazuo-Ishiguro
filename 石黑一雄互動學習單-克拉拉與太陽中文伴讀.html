@@ -410,6 +410,12 @@ button.podb:hover .alt span:first-child{text-decoration:underline;text-underline
 
 .k-tsmc .tome{background:linear-gradient(90deg,#1d3a2c 0 9%,#2e5a45 9% 10.5%,#376b52 10.5%)}
 @media(min-width:720px){.songs>.song:nth-child(3){grid-column:1/-1;max-width:none}.songs>.song:nth-child(3) .cover{aspect-ratio:auto;padding:20px 26px;gap:30px}.songs>.song:nth-child(3) .tome{width:104px;margin:0}.songs>.song:nth-child(3) .cover .pl{left:78px}.songs>.song:nth-child(3) .st b{font-size:1.3rem}.songs>.song:nth-child(3) .frame{max-width:720px}}
+
+/* 頁首朗讀 */
+.hero .acts{margin-top:6px}.hero .acts .b{background:#ffffff1f;color:#fff;min-width:86px}.hero .acts .b:hover{background:#ffffff38}
+.hero .w{color:inherit}.hero .w.past{color:#a9c3c8}.hero .w.now{color:#3a2803}
+@media(max-width:360px){.hero .acts .b{min-width:0;padding:0 11px}.hero figcaption{padding:16px 14px}}
+.hero .w{transition:none}@media(max-width:719px){.hero .acts{gap:6px}.hero .acts .b{min-width:0;padding:0 12px;flex:1 1 auto;max-width:96px}}@media(max-width:360px){.hero .acts .b{padding:0 7px;font-size:.88rem;gap:4px}}
 </style>
 </head>
 <body>
@@ -601,7 +607,7 @@ function selTheme(list){return sel('theme','依主題篩選',[['','全部主題�
 function sel(k,l,ops,v){return '<div class="sel"><select data-sel="'+k+'" aria-label="'+l+'">'+ops.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>'+ic('down')+'</div>'}
 function bZh(){return '<button type="button" class="b" data-act="hidezh" aria-pressed="'+pref.hidezh+'">'+ic(pref.hidezh?'eye':'eyeoff')+(pref.hidezh?'顯示中文':'遮住中文')+'</button>'}
 function bAll(ids,l){return '<button type="button" class="b p" data-act="sayall" data-ids="'+ids.join(' ')+'"'+(ids.length?'':' disabled')+'>'+ic('play',1)+l+'</button>'}
-function hero(s){var h=D.hero[s];return '<figure class="hero"><img src="'+h.img+'" alt="'+esc(h.alt)+'" width="'+h.w+'" height="'+h.h+'" style="object-position:'+h.pos+'"><figcaption>'+say('hero',h.en,'en')+'<span class="hz">'+esc(h.zh)+'</span><small>石黑一雄</small></figcaption></figure>'}
+function hero(s){var h=D.hero[s];return '<figure class="hero"><img src="'+h.img+'" alt="'+esc(h.alt)+'" width="'+h.w+'" height="'+h.h+'" style="object-position:'+h.pos+'"><figcaption>'+say('hero',h.en,'en')+say('hero-zh',h.zh,'hz','zh-Hant')+'<small>石黑一雄</small><div class="acts">'+bSay('hero','英文')+bSay('hero-zh','中文')+'</div></figcaption></figure>'}
 function head(t,n,lead,btns){return '<div class="head"><h2>'+t+(n?'<small>'+n+'</small>':'')+'</h2><div style="display:flex;flex-wrap:wrap;gap:8px">'+(btns||'')+'</div></div>'+(lead?'<p class="lead">'+lead+'</p>':'')+(/^(quotes|passages|chunks|vocab|para|subs|shadow)$/.test(S.sec)?vSeg():'')}
 function vSeg(){return '<div class="vsel"><span>英文語音</span><div class="seg" role="group" aria-label="英文語音">'+[['US','美式'],['UK','英式'],['AI','Kokoro AI']].map(function(x){return '<button type="button" data-act="set" data-set="accent" data-v="'+x[0]+'" aria-pressed="'+(pref.accent===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><p class="tip">點任何一個英文字，就能聽發音。</p></div>'}
 var EMPTY='<p class="empty">這個篩選條件下沒有內容，換一個條件看看。</p>';
