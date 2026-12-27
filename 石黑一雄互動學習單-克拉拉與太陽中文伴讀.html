@@ -531,11 +531,11 @@ var kt=new Audio(),ktErr=false,tp={el:null,timer:null};kt.preload='none';kt.pres
 function tapClear(){clearInterval(tp.timer);clearTimeout(tp.off);if(tp.el&&tp.el.isConnected){var p=tp.el.parentNode;if(tp.el.dataset.wrap){while(tp.el.firstChild)p.insertBefore(tp.el.firstChild,tp.el);tp.el.remove();p.normalize()}else tp.el.classList.remove('tapped')}tp.el=null}
 function tapOff(ms){clearTimeout(tp.off);tp.off=setTimeout(tapClear,ms)}
 function tapKey(w){return w.replace(/’/g,"'").replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'')}
-/* 點讀：美式和 Kokoro AI 都播 Kokoro 單字錄音，英式用瀏覽器語音。美式整句唸不準的字，改用拆開的寫法 */
+/* 美式瀏覽器語音唸不準的字：點讀改播錄音，整句改用拆開的寫法 */
 var USFIX={into:'in to'};
 function usText(t){var cut=[],o=t.replace(/\binto\b/gi,function(m,i){cut.push(i+2+cut.length);return m.slice(0,2)+' '+m.slice(2)});return {t:o,at:function(i){var n=0;cut.forEach(function(c){if(i>c)n++});return i-n}}}
 function tapSay(w,prev){var k=tapKey(w);if(!k)return;var lk=k.toLowerCase();if(lk==='lives'&&/^(he|she|it|who|one|person|book)$/i.test(prev||''))lk='lives#v';
- var r=pref.accent!=='UK'&&!ktErr&&KK.w[lk],tok=sp.tok;
+ var r=(pref.accent==='AI'||pref.accent==='US'&&USFIX[lk])&&!ktErr&&KK.w[lk],tok=sp.tok;
  var tts=function(){if(!synth){toast('這個瀏覽器不支援朗讀，請改用 Chrome、Edge 或 Safari');tapClear();return}
   var u=new SpeechSynthesisUtterance(lk==='a'?'uh':pref.accent==='US'&&USFIX[lk]?USFIX[lk]:/^(AF|AI)$/.test(k)?k.split('').join(' '):k),v=voice('en');u.lang=pref.accent==='UK'?'en-GB':'en-US';if(v){u.voice=v;u.lang=v.lang}u.rate=pref.rate;u.onend=function(){if(tok===sp.tok)tapOff(150)};sp.utt=window.__utt=u;synth.speak(u);tapOff(2500)};
  if(!r){tts();return}
@@ -627,8 +627,7 @@ function bZh(){return '<button type="button" class="b" data-act="hidezh" aria-pr
 function bAll(ids,l){return '<button type="button" class="b p" data-act="sayall" data-ids="'+ids.join(' ')+'"'+(ids.length?'':' disabled')+'>'+ic('play',1)+l+'</button>'}
 function hero(s){var h=D.hero[s];return '<figure class="hero"><img src="'+h.img+'" alt="'+esc(h.alt)+'" width="'+h.w+'" height="'+h.h+'" style="object-position:'+h.pos+'"><figcaption>'+say('hero',h.en,'en')+say('hero-zh',h.zh,'hz','zh-Hant')+'<small>石黑一雄</small><div class="acts">'+bSay('hero','英文')+bSay('hero-zh','中文')+'</div></figcaption></figure>'}
 function head(t,n,lead,btns){return '<div class="head"><h2>'+t+(n?'<small>'+n+'</small>':'')+'</h2><div style="display:flex;flex-wrap:wrap;gap:8px">'+(btns||'')+'</div></div>'+(lead?'<p class="lead">'+lead+'</p>':'')+(/^(quotes|passages|chunks|vocab|para|subs|shadow)$/.test(S.sec)?vSeg():'')}
-function tipText(){return pref.accent==='UK'?'點任何一個英文字，就能聽英式發音。':'點任何一個英文字，就能聽 Kokoro AI 錄音的發音。'}
-function vSeg(){return '<div class="vsel"><span>英文語音</span><div class="seg" role="group" aria-label="英文語音">'+[['US','美式'],['UK','英式'],['AI','Kokoro AI']].map(function(x){return '<button type="button" data-act="set" data-set="accent" data-v="'+x[0]+'" aria-pressed="'+(pref.accent===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><p class="tip">'+tipText()+'</p></div>'}
+function vSeg(){return '<div class="vsel"><span>英文語音</span><div class="seg" role="group" aria-label="英文語音">'+[['US','美式'],['UK','英式'],['AI','Kokoro AI']].map(function(x){return '<button type="button" data-act="set" data-set="accent" data-v="'+x[0]+'" aria-pressed="'+(pref.accent===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><p class="tip">點任何一個英文字，就能聽發音。</p></div>'}
 var EMPTY='<p class="empty">這個篩選條件下沒有內容，換一個條件看看。</p>';
 var wrap=function(h,two){return h?'<div class="list'+(two?' two':'')+'">'+h+'</div>':EMPTY};
 /* ---------- 各頁 ---------- */
@@ -890,7 +889,7 @@ function go(sec,f,back){if(!back){SC[S.sec]=window.scrollY;push(sec)}if(S.sec===
 function gotoId(id){var pm=/^pc-(\d)-(\d+)$/.exec(id);if(pm){setEp(+pm[1]);go('podcast');var pe=$('#pc-'+pm[2]);pe.open=true;requestAnimationFrame(function(){pe.scrollIntoView({block:'start'})});return}var m=/^b(\d)$/.exec(id),el,g=/^fig-(\d)$/.exec(id);if(g){bk.idx=+g[1];saveBk();go('book');el=$('#fig');el.open=true;requestAnimationFrame(function(){el.scrollIntoView({block:'start'})});return}if(m){bk.idx=+m[1];saveBk()}go(m||/^bk-/.test(id)?'book':IX[id].sec);el=$(m?'#part':/^bk-/.test(id)?'#'+id:'#it-'+id);if(!el)return;if(el.tagName==='DETAILS')el.open=true;requestAnimationFrame(function(){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},1900)})}
 var tt;function toast(m){var t=$('.toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},3200)}
 function look(){document.documentElement.dataset.theme=pref.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.style.setProperty('--fz',pref.fz);var dk=document.documentElement.dataset.theme==='dark',tb=$('[data-act=mode2]');if(tb){tb.innerHTML=ic(dk?'sun':'moon');tb.setAttribute('aria-label',dk?'切換成淺色':'切換成深色')}var m=$('meta[name=theme-color]');if(m)m.content=document.documentElement.dataset.theme==='dark'?'#1b3038':'#cfdce1'}
-function sets(){$$('.tip').forEach(function(p){p.textContent=tipText()});[['accent',pref.accent],['theme',pref.theme],['fz',String(pref.fz)]].forEach(function(p){$$('[data-set='+p[0]+']').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===p[1])})});$('#rate').value=pref.rate;$('#ratev').textContent=(+pref.rate).toFixed(2)+' 倍'}
+function sets(){[['accent',pref.accent],['theme',pref.theme],['fz',String(pref.fz)]].forEach(function(p){$$('[data-set='+p[0]+']').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===p[1])})});$('#rate').value=pref.rate;$('#ratev').textContent=(+pref.rate).toFixed(2)+' 倍'}
 function copyText(t){var ok=function(){toast('已複製')},fb=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('複製失敗，請改用列印')}a.remove()};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 var A={
  say:function(b,d){if(sp.id===d.id)stop();else speak([d.id])},
