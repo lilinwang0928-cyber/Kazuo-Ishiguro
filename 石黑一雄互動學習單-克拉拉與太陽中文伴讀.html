@@ -416,6 +416,15 @@ button.podb:hover .alt span:first-child{text-decoration:underline;text-underline
 .hero .w{color:inherit}.hero .w.past{color:#a9c3c8}.hero .w.now{color:#3a2803}
 @media(max-width:360px){.hero .acts .b{min-width:0;padding:0 11px}.hero figcaption{padding:16px 14px}}
 .hero .w{transition:none}@media(max-width:719px){.hero .acts{gap:6px}.hero .acts .b{min-width:0;padding:0 12px;flex:1 1 auto;max-width:96px}}@media(max-width:360px){.hero .acts .b{padding:0 7px;font-size:.88rem;gap:4px}}
+
+/* 電影片段 */
+.clh{margin:26px 0 12px;font-size:1.15rem}
+.clips{display:grid;gap:18px}@media(min-width:720px){.clips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.song.clip{margin:0;max-width:none}.song.clip .cover{display:block;padding:0;aspect-ratio:16/9;background:#000}
+.song.clip .cover .pl{left:50%}.clip .ln2{position:absolute;right:8px;bottom:8px;padding:1px 7px;border-radius:6px;background:#000b;color:#fff;font-size:.82rem;font-variant-numeric:tabular-nums}
+.song.clip figcaption{margin-top:8px;line-height:1.65}.clip figcaption b{display:block;font-size:1.02rem;color:var(--ink)}.song.clip figcaption a{padding:4px 0}
+.song.clip .cover .pl{left:10px;top:auto;bottom:10px;transform:none;width:44px;height:44px}
+@media(min-width:720px){.clips>.clip:has(iframe){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -731,7 +740,7 @@ R.book=function(){var i=bk.idx,p=B.parts[i],pa=IX[B.pass[i]].o,ok=!!bk['ok'+i];
  +figure(i)
  +'<h3 class="vh" style="margin:14px 0 0">對照訪談<span>讀一段石黑一雄的原話，再說說它和這一部的關聯。</span></h3>'+cPass(pa)
  +'<article class="c">'+'<p class="ask q2">'+esc(B.prompts[i])+'</p>'+field('note'+i,'我的觀察')+'<div class="acts"><button type="button" class="b'+(ok?' done':'')+'" data-act="partok" aria-pressed="'+ok+'">'+ic('check')+(ok?'這一部已完成':'完成這一部')+'</button>'+(i<5?'<button type="button" class="b push" data-act="partnext">下一部'+ic('right')+'</button>':'<button type="button" class="b push" data-act="talk">讀後討論'+ic('right')+'</button>')+'</div></article></div>'
- +'<section class="sec"><h2>書與電影</h2><article class="c film" id="bk-film" style="margin-top:16px">'+fig(B.film.field)+'<div class="fr"><img src="'+B.film.poster+'" alt="電影海報：黃色太陽前，克拉拉的側臉" width="480" height="573"><dl>'+B.film.facts.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl></div>'+fig(B.film.set,'gap')+'<p class="ft">'+esc(B.film.text)+'</p><div class="acts"><button type="button" class="b" data-act="vpass" data-v="waititi">讀導演與作者的對談</button></div><div class="figq">'+field('film',B.film.ask,'寫下你的想法。')+'</div><p class="src">海報與劇照版權屬電影發行公司所有。</p></article></section>'
+ +'<section class="sec"><h2>書與電影</h2><article class="c film" id="bk-film" style="margin-top:16px">'+fig(B.film.field)+'<div class="fr"><img src="'+B.film.poster+'" alt="電影海報：黃色太陽前，克拉拉的側臉" width="480" height="573"><dl>'+B.film.facts.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl></div><h3 class="clh">電影片段</h3><div class="clips">'+['trailer','meet','preview'].map(clip).join('')+'</div>'+fig(B.film.set,'gap')+'<p class="ft">'+esc(B.film.text)+'</p><div class="acts"><button type="button" class="b" data-act="vpass" data-v="waititi">讀導演與作者的對談</button></div><div class="figq">'+field('film',B.film.ask,'寫下你的想法。')+'</div><p class="src">海報與劇照版權屬電影發行公司所有。</p></article></section>'
  +'<section class="sec"><h2>全書資料</h2><div class="list" style="margin-top:16px">'
  +fold('bk-tips','怎麼讀這本書','','<ul class="tips">'+B.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="note">方括號裡的數字是 Service95 訪談逐字稿的段號。小說短句都是意譯；訪談原句收在金句與精讀。</p>')
  +fold('bk-people','故事簡介與十位人物','含劇情。','<p class="body">'+esc(B.intro)+'</p><dl class="who">'+B.people.map(function(x){var k=x.indexOf('：');return '<div><dt>'+esc(x.slice(0,k))+'</dt><dd>'+esc(x.slice(k+1))+'</dd></div>'}).join('')+'</dl>')
@@ -745,7 +754,13 @@ var SONGS={jwh:{id:'22THbJc39ss',t:'John Wesley Harding',by:'Bob Dylan',cap:'石
  love:{id:'fdWto-AUM3Q',t:'Make You Feel My Love',by:'Bob Dylan',cap:'讀到最後，回到石黑一雄十三歲時遇見的那個聲音。'},
  jane:{id:'OsD5zOqvo9Q',film:1,t:'Jane Eyre in 35 Minutes',by:'Charlotte Brontë',cap:'石黑一雄說，他學寫小說的方法，很大一部分來自《簡愛》和《維萊特》。這支英文短片用 35 分鐘說完《簡愛》，含結局。'},
  dosto:{id:'2_swezDO5O4',film:1,zh:1,t:'生死經歷：俄文豪杜斯妥也夫斯基',by:'郝廣才，中視新聞',cap:'石黑一雄以前總說最愛的作家是杜斯妥也夫斯基，後來發現大概是勃朗特。這支中文短片約 5 分鐘，說杜斯妥也夫斯基在行刑前一刻獲得改判的故事。'},
- tsmc:{id:'EYxFNzJJScQ',film:1,zh:1,t:'從寫實出發：杜斯妥也夫斯基中短篇小說談起',by:'2025 台積講堂第一講',cap:'想再深入，可以聽這場中文講座，全長約 1 小時 45 分鐘。從杜斯妥也夫斯基的中短篇小說，談他如何寫人的放逐與救贖。'}};
+ tsmc:{id:'EYxFNzJJScQ',film:1,zh:1,t:'從寫實出發：杜斯妥也夫斯基中短篇小說談起',by:'2025 台積講堂第一講',cap:'想再深入，可以聽這場中文講座，全長約 1 小時 45 分鐘。從杜斯妥也夫斯基的中短篇小說，談他如何寫人的放逐與救贖。'},
+ trailer:{id:'GbbaA8tMJ78',t:'正式預告',by:'《克拉拉與太陽》',len:'2:25',cap:'先看氣氛和人物。香港索尼影業發布。',pic:0},
+ meet:{id:'0egYhyWS_Eg',t:'Instant Connection',by:'《克拉拉與太陽》',len:'0:52',cap:'克拉拉和喬西第一次見面，就覺得彼此合得來。英文短片。',pic:1},
+ preview:{id:'HtuGFxbwzGo',t:'Extended Preview',by:'《克拉拉與太陽》',len:'9:56',cap:'約十分鐘的加長片段，適合練聽力。英文發音。',pic:4}};
+/* 電影片段：封面用這份學習單裡的劇照 */
+function clip(k){var o=SONGS[k],f=location.protocol==='file:',u='https://www.youtube.com/watch?v='+o.id,p=B.parts[o.pic].still,im='<img src="'+p.img+'" alt="" width="'+p.w+'" height="'+p.h+'"><span class="pl">'+ic('play',1)+'</span><span class="ln2">'+o.len+'</span>';
+ return '<figure class="song clip">'+(f?'<a class="cover" target="_blank" rel="noopener" href="'+u+'" aria-label="到 YouTube 看：'+esc(o.t)+'">'+im+'</a>':'<button type="button" class="cover" data-act="song" data-v="'+k+'" aria-label="播放：'+esc(o.t)+'">'+im+'</button>')+'<figcaption><b>'+esc(o.t)+'</b>'+o.cap+' <a target="_blank" rel="noopener" href="'+u+'">到 YouTube 看</a></figcaption></figure>'}
 function song(k){var o=SONGS[k],f=location.protocol==='file:',u='https://www.youtube.com/watch?v='+o.id,
  go=o.film?'看':'聽',im='<span class="'+(o.film?'tome':'disc')+'" aria-hidden="true"></span><span class="st"><b lang="'+(o.zh?'zh-Hant':'en')+'">'+esc(o.t)+'</b><span lang="'+(o.zh?'zh-Hant':'en')+'">'+o.by+'</span><small>'+(f?'到 YouTube '+go:'在這裡播放')+'</small></span><span class="pl">'+ic('play',1)+'</span>';
  return '<figure class="song'+(o.film?' film2 k-'+k:'')+'">'+(f?'<a class="cover" target="_blank" rel="noopener" href="'+u+'" aria-label="到 YouTube '+go+'：'+esc(o.t)+'">'+im+'</a>':'<button type="button" class="cover" data-act="song" data-v="'+k+'" aria-label="播放：'+esc(o.t)+'">'+im+'</button>')+'<figcaption>'+o.cap+' <a target="_blank" rel="noopener" href="'+u+'">到 YouTube '+go+'</a></figcaption></figure>'}
